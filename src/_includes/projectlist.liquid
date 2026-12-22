@@ -3,13 +3,8 @@
   <li class="ui-card relative flex flex-col overflow-hidden group focus-within:outline-2 focus-within:outline-accent focus-within:outline-offset-2">
     <div class="aspect-video w-full overflow-hidden border-b border-line bg-inset">
       {% if project.data.splash %}
-        <img
-          src="{{ project.data.splash }}"
-          alt="{{ project.data.title }} preview"
-          loading="lazy"
-          decoding="async"
-          class="w-full h-full object-cover"
-        />
+        {% assign previewAlt = project.data.title | append: " preview" %}
+        {% responsiveImg project.data.splash, previewAlt, "w-full h-full object-cover", "lazy" %}
       {% else %}
         <div class="blueprint-placeholder w-full h-full flex flex-col justify-between p-4 select-none" aria-hidden="true">
           <div class="flex items-center justify-between font-mono text-[11px] text-ink-muted">

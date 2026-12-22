@@ -115,11 +115,8 @@ layout: layouts/default.liquid
 
   {% if splash %}
   <figure class="m-0 overflow-hidden rounded-lg border border-line bg-inset">
-    <img
-      src="{{ splash }}"
-      alt="{{ title }} visual overview"
-      class="w-full max-h-[480px] object-cover block"
-    />
+    {% assign splashAlt = title | append: " visual overview" %}
+    {% responsiveImg splash, splashAlt, "w-full max-h-[480px] object-cover block", "eager" %}
   </figure>
   {% endif %}
 

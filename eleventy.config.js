@@ -155,6 +155,22 @@ export default function (eleventyConfig) {
     }
   );
 
+  eleventyConfig.addShortcode(
+    "responsiveImg",
+    function (src, alt = "", className = "", loading = "lazy") {
+      if (!src) return "";
+      const escapedAlt = String(alt).replace(/"/g, "&quot;");
+      const classAttr = className ? ` class="${className}"` : "";
+      const loadingAttr = loading ? ` loading="${loading}"` : "";
+      const isOptimizable = /^\/images\/(projects|posts)\/.+\.(png|jpe?g)$/i.test(src);
+      if (!isOptimizable) {
+        return `<img src="${src}" alt="${escapedAlt}"${loadingAttr} decoding="async"${classAttr} />`;
+      }
+      const base = src.replace(/\.(png|jpe?g)$/i, "");
+      return `<picture><source srcset="${base}.avif" type="image/avif" /><source srcset="${base}.webp" type="image/webp" /><img src="${src}" alt="${escapedAlt}"${loadingAttr} decoding="async"${classAttr} /></picture>`;
+    }
+  );
+
   eleventyConfig.addPlugin(githubContent);
 
   return {

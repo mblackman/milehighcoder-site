@@ -38,11 +38,8 @@ layout: layouts/default.liquid
 
   {% if banner %}
   <figure class="m-0 overflow-hidden rounded-lg border border-line bg-inset">
-    <img
-      src="{{ banner }}"
-      alt="{{ bannerAlt | default: title }}"
-      class="w-full max-h-96 object-cover object-center block"
-    />
+    {% assign resolvedBannerAlt = bannerAlt | default: title %}
+    {% responsiveImg banner, resolvedBannerAlt, "w-full max-h-96 object-cover object-center block", "eager" %}
   </figure>
   {% endif %}
 
