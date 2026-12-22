@@ -6,6 +6,9 @@ splash: /images/projects/hot-in-hollywood-splash.png
 date: 2023-04-01
 activeDevelopment: true
 type: professional-project
+category: engines-games
+featured: true
+featuredOrder: 2
 hidden: false
 tech:
     - Unity

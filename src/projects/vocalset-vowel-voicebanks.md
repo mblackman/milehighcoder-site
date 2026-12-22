@@ -7,6 +7,9 @@ description: Short, game-ready vowel clips (a e i o u) for 20 singers, derived f
 date: 2026-07-09
 endDate: 2026-07-09
 type: personal-project
+category: tooling
+featured: true
+featuredOrder: 4
 tech:
     - Python
     - Audio Engineering

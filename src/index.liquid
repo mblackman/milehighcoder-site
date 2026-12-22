@@ -2,47 +2,121 @@
 layout: layouts/default.liquid
 ---
 
-<div class="flex flex-col gap-12">
-  <section class="py-12 md:py-20 animate-fade-in-up">
-    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent">
-      Hi, I'm {{ site.author.name }}.
-    </h1>
-    <p class="text-xl md:text-2xl opacity-80 leading-relaxed max-w-3xl">
-      {{ site.description }}
-    </p>
+<div class="flex flex-col gap-16 md:gap-20">
+  <!-- Hero Band -->
+  <section
+    class="relative overflow-hidden rounded-xl border border-line bg-blueprint px-6 py-10 sm:px-10 sm:py-14"
+    data-hero-grid
+  >
+    <div class="relative z-10 max-w-3xl">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-4">
+        Systems &amp; Game-Tech Engineer // Denver, CO
+      </p>
+      <h1 class="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+        Building game engines, developer tools, and low-bloat software.
+      </h1>
+      <p class="mt-5 text-base sm:text-lg leading-relaxed text-ink-2 max-w-2xl">
+        I'm {{ site.author.name }}. I build data-oriented C++20 game tech, ship live-ops Unity titles and authoring pipelines, and tinker with local-first tools from the Colorado Front Range.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="/projects/" class="ui-btn ui-btn-primary">Explore Projects</a>
+        <a href="/articles/" class="ui-btn">Read Writing</a>
+        <div class="flex items-center gap-4 ml-1 sm:ml-2 font-mono text-xs text-ink-muted">
+          <a href="https://github.com/mblackman" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors no-underline">GitHub</a>
+          <a href="/about/" class="hover:text-ink transition-colors no-underline">About &amp; Now</a>
+          <a href="/rss.xml" class="hover:text-ink transition-colors no-underline">RSS</a>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="animate-fade-in-up delay-100">
-    <div class="prose mb-6">
-      <h2>Latest</h2>
+  <!-- 01 // Selected Work -->
+  <section aria-labelledby="selected-work-heading" class="flex flex-col gap-6">
+    <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+      <h2 id="selected-work-heading" class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+        <span class="font-mono text-xs text-accent mr-2">01 //</span>Selected Work
+      </h2>
+      <a href="/projects/" class="font-mono text-xs text-ink-muted hover:text-accent transition-colors no-underline shrink-0">
+        View all {{ collections.projects.size }} projects -&gt;
+      </a>
     </div>
-    {% assign posts = collections.posts | reverse %}
-    {% assign count = 1 %}
+
+    {% assign projects = collections.featuredProjects %}
+    {% include "projectlist.liquid" %}
+  </section>
+
+  <!-- 02 // Recent Writing -->
+  {% assign recentPosts = collections.posts | reverse %}
+  {% if recentPosts.size > 0 %}
+  <section aria-labelledby="recent-writing-heading" class="flex flex-col gap-6">
+    <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+      <h2 id="recent-writing-heading" class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+        <span class="font-mono text-xs text-accent mr-2">02 //</span>Recent Writing
+      </h2>
+      <a href="/articles/" class="font-mono text-xs text-ink-muted hover:text-accent transition-colors no-underline shrink-0">
+        All articles -&gt;
+      </a>
+    </div>
+
+    {% assign posts = recentPosts %}
+    {% assign count = 5 %}
+    {% assign offset = 0 %}
     {% include "postlist.liquid" %}
   </section>
-
-  {% comment %} {% assign tagList = collections | postTags %} {% if tagList.length > 0 %}
-  <section class="prose">
-    <h2>Topics</h2>
-    {%- for tag in tagList -%}
-    <a href="/tags/{{ tag.name }}">{{ tag.name }}({{ tag.count }})</a>{% if
-    forloop.last != true %}<span>, </span>{% endif %} {%- endfor -%}
-  </section>
-  {% endif %} {% endcomment %}
-
-  {% assign posts = collections.posts | reverse %} {% if posts.length > 1 %}
-    <section class="animate-fade-in-up delay-300">
-      <div class="prose mb-6">
-        <h2>More articles</h2>
-      </div>
-      
-      {% assign count = 5 %}
-      {% assign offset = 1 %}
-      {% include "postlist.liquid" %}
-      <p class="text-center text-lg mt-8">
-        <a class="text-primary hover:text-primary/80 font-medium underline transition-colors" href="/articles">All the articles</a>
-      </p>
-    </section>
   {% endif %}
-</div>
 
+  <!-- 03 // Lab & Margins -->
+  <section aria-labelledby="lab-margins-heading" class="flex flex-col gap-6">
+    <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3">
+      <h2 id="lab-margins-heading" class="font-display text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+        <span class="font-mono text-xs text-accent mr-2">03 //</span>Lab &amp; Margins
+      </h2>
+      <span class="font-mono text-xs text-ink-muted">PLAYFUL SIDETRACKS</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a href="/dreams/" class="ui-card p-5 no-underline flex flex-col justify-between gap-3 group">
+        <div>
+          <div class="flex items-center gap-2 font-mono text-xs text-accent mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+            INTERACTIVE // D1 + TURNSTILE
+          </div>
+          <h3 class="font-sans text-base font-semibold text-ink group-hover:text-accent transition-colors">
+            Constellation of Dreams
+          </h3>
+          <p class="text-sm text-ink-2 mt-1.5 leading-relaxed">
+            A live Cloudflare D1 guestbook where visitor dreams float as stars in a shared night sky.
+          </p>
+        </div>
+        <span class="font-mono text-xs text-ink-muted group-hover:text-ink transition-colors">Visit /dreams -&gt;</span>
+      </a>
+
+      <a href="/about/#now" class="ui-card p-5 no-underline flex flex-col justify-between gap-3 group">
+        <div>
+          <div class="font-mono text-xs text-ink-muted mb-2">STATUS // FRONT RANGE</div>
+          <h3 class="font-sans text-base font-semibold text-ink group-hover:text-accent transition-colors">
+            About &amp; Now
+          </h3>
+          <p class="text-sm text-ink-2 mt-1.5 leading-relaxed">
+            What I am building, playing, and tinkering with outside of shipping production systems.
+          </p>
+        </div>
+        <span class="font-mono text-xs text-ink-muted group-hover:text-ink transition-colors">Read /about -&gt;</span>
+      </a>
+
+      <a href="/projects/#experiments" class="ui-card p-5 no-underline flex flex-col justify-between gap-3 group">
+        <div>
+          <div class="font-mono text-xs text-ink-muted mb-2">EXPERIMENTS // WEB &amp; GFX</div>
+          <h3 class="font-sans text-base font-semibold text-ink group-hover:text-accent transition-colors">
+            Small Experiments
+          </h3>
+          <p class="text-sm text-ink-2 mt-1.5 leading-relaxed">
+            Fractal renderers, tiny web jokes, and weekend prototypes built for the joy of shipping.
+          </p>
+        </div>
+        <span class="font-mono text-xs text-ink-muted group-hover:text-ink transition-colors">Browse experiments -&gt;</span>
+      </a>
+    </div>
+  </section>
+</div>

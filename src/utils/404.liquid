@@ -5,12 +5,18 @@ eleventyExcludeFromCollections: true
 layout: layouts/default.liquid
 ---
 
-<div class="hero py-12">
-  <div class="hero-content text-center">
-    <div class="max-w-md">
-      <h1 class="text-6xl font-bold">404</h1>
-      <p class="py-6 text-xl">Sorry, this page doesn't exist or has been removed.</p>
-      <a href="/" class="btn btn-primary">Return Home</a>
-    </div>
+<section class="py-16 md:py-24 max-w-xl">
+  <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-4">
+    404 // ROUTE NOT FOUND
+  </p>
+  <h1 class="font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] tracking-[-0.03em] text-ink">
+    Nothing lives at this address.
+  </h1>
+  <p class="mt-4 text-base text-ink-2 leading-relaxed">
+    The page you requested has moved, never existed, or wandered off into the mountains.
+  </p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href="/" class="ui-btn ui-btn-primary">Return Home</a>
+    <a href="/projects/" class="ui-btn">Browse Projects</a>
   </div>
-</div>
+</section>

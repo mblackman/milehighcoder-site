@@ -6,29 +6,48 @@ layout: layouts/empty.liquid
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>{{ site.url }}/about</loc> 
-    <lastmod>{{ site.time | date: '%Y-%m-%d' }}</lastmod> 
+    <loc>{{ site.url }}/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>{{ site.url }}/projects/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>{{ site.url }}/articles/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  {% for page in collections.posts %}
-    {% unless page.data.noindex %}
-    <url>
-      <loc>{{site.url}}{{ page.url | url }}</loc>
-      <lastmod>{{ page.date | date: '%Y-%m-%d' }}</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>1.0</priority>
-    </url>
-    {% endunless %}
-  {% endfor %}
-  {% for page in collections.projects %}
-    {% unless page.data.noindex %}
-    <url>
-      <loc>{{site.url}}{{ page.url | url }}</loc>
-      <lastmod>{{ page.date | date: '%Y-%m-%d' }}</lastmod>
-      <changefreq>monthly</changefreq>
-      <priority>0.3</priority>
-    </url>
-    {% endunless %}
-  {% endfor %}
+  <url>
+    <loc>{{ site.url }}/about/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>{{ site.url }}/dreams/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  {%- for post in collections.posts %}
+  {%- unless post.data.noindex %}
+  <url>
+    <loc>{{ site.url }}{{ post.url }}</loc>
+    <lastmod>{{ post.date | isoDate }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  {%- endunless %}
+  {%- endfor %}
+  {%- for project in collections.projects %}
+  {%- unless project.data.noindex %}
+  <url>
+    <loc>{{ site.url }}{{ project.url }}</loc>
+    <lastmod>{{ project.date | isoDate }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  {%- endunless %}
+  {%- endfor %}
 </urlset>

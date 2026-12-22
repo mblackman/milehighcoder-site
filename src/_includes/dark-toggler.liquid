@@ -1,61 +1,89 @@
 <button
-  class="dark-toggler"
-  aria-label="Toggle color mode"
-  title="Toggle color mode"
+  type="button"
+  class="ui-btn ui-btn-ghost p-0 w-9 h-9"
+  title="Toggle color theme"
   data-theme-toggle
 >
-  <div class="toggler-icon"></div>
+  <span class="theme-toggle__dark items-center justify-center">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+    </svg>
+    <span class="sr-only">Switch to dark theme</span>
+  </span>
+  <span class="theme-toggle__light items-center justify-center">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2" />
+      <path d="M12 20v2" />
+      <path d="m4.93 4.93 1.41 1.41" />
+      <path d="m17.66 17.66 1.41 1.41" />
+      <path d="M2 12h2" />
+      <path d="M20 12h2" />
+      <path d="m6.34 17.66-1.41 1.41" />
+      <path d="m19.07 4.93-1.41 1.41" />
+    </svg>
+    <span class="sr-only">Switch to light theme</span>
+  </span>
 </button>
 
-<style>
-  .dark-toggler {
-    background: unset;
-  }
-  .dark-toggler:hover {
-    background: unset;
-  }
-  .dark-toggler:hover .toggler-icon {
-    background-color: black;
-  }
-  .toggler-icon {
-    width: 24px;
-    height: 24px;
-    background-color: grey;
-    transition: background-color 0.2s ease-in-out;
-    -webkit-mask-size: 24px;
-    -webkit-mask-position: 50% 50%;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor' %3E%3Cpath fill-rule='evenodd' d='M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z' clip-rule='evenodd' /%3E%3C/svg%3E");
-  }
-  [data-theme="{{ site.darkTheme }}"] .toggler-icon {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='currentColor' viewBox='0 0 24 24' %3E%3Cpath d='M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z' /%3E%3C/svg%3E");
-  }
-</style>
-
 <script>
-  const localStorageTheme = localStorage.getItem("theme");
-  const systemSettingDark = window.matchMedia("(prefers-color-scheme: dark)");
-  const systemSettingTheme = systemSettingDark.matches ? "{{ site.darkTheme }}" : "{{ site.lightTheme }}";
+  (function () {
+    const STORAGE_KEY = "color-scheme";
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const toggleBtn = document.querySelector("[data-theme-toggle]");
+    if (!meta || !toggleBtn) return;
 
-  let currentTheme = localStorageTheme ? localStorageTheme : systemSettingTheme;
+    function getStored() {
+      try {
+        const val = localStorage.getItem(STORAGE_KEY);
+        return val === "dark" || val === "light" ? val : null;
+      } catch {
+        return null;
+      }
+    }
 
-  const buttonToggler = document.querySelector("[data-theme-toggle]");
-  const html = document.querySelector("html");
+    function getSystemScheme() {
+      return mql.matches ? "dark" : "light";
+    }
 
-  html.setAttribute("data-theme", currentTheme);
+    function getRenderedScheme() {
+      return getStored() || getSystemScheme();
+    }
 
-  setTimeout(() => {
-    document.querySelector("body").style.transition =
-      "background-color 1s ease-out, color 1s ease-out";
-  }, 0);
+    function applyScheme(stored) {
+      meta.content = stored || "light dark";
+      const isDark = (stored || getSystemScheme()) === "dark";
+      document.dispatchEvent(new CustomEvent("themeChanged", { detail: { isDark } }));
+    }
 
-  buttonToggler.addEventListener("click", () => {
-    const newTheme = currentTheme === "{{ site.darkTheme }}" ? "{{ site.lightTheme }}" : "{{ site.darkTheme }}";
-    html.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-    currentTheme = newTheme;
-    const themeChange = new CustomEvent('themeChanged', { detail: { isDark: currentTheme === "{{ site.darkTheme }}" } });
-    document.dispatchEvent(themeChange);
-  });
+    toggleBtn.addEventListener("click", function () {
+      const rendered = getRenderedScheme();
+      const target = rendered === "dark" ? "light" : "dark";
+      const system = getSystemScheme();
+      let nextStored = null;
+
+      if (target === system) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        nextStored = null;
+      } else {
+        try { localStorage.setItem(STORAGE_KEY, target); } catch {}
+        nextStored = target;
+      }
+
+      applyScheme(nextStored);
+    });
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === STORAGE_KEY) {
+        applyScheme(getStored());
+      }
+    });
+
+    mql.addEventListener("change", function () {
+      if (!getStored()) {
+        applyScheme(null);
+      }
+    });
+  })();
 </script>
-
-

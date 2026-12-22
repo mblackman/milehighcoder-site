@@ -8,6 +8,9 @@ splash: /images/projects/timelord-splash.png
 activeDevelopment: true
 date: 2026-04-18
 type: personal-project
+category: tooling
+featured: true
+featuredOrder: 3
 hidden: false
 tech:
   - JavaScript

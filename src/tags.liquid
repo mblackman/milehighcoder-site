@@ -1,4 +1,5 @@
 ---
+layout: layouts/default.liquid
 pagination:
   data: collections
   size: 1
@@ -9,16 +10,30 @@ pagination:
     - posts
     - project
     - projects
+    - featuredProjects
   addAllPagesToCollections: true
-  eleventyComputed:
-    title: Tagged “{{ tag }}”
-  permalink: /tags/{{ tag | slugify }}/
+eleventyComputed:
+  title: 'Tagged "{{ tag }}"'
+permalink: /tags/{{ tag | slugify }}/
 ---
 
-<div class="prose">
-  <h2>Tagged “{{ tag }}”</h2>
+{% assign posts = collections[tag] | reverse %}
+
+<div class="flex flex-col gap-8">
+  <header class="border-b border-line pb-6">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-2">
+      Tag Archive // {{ posts.size }} {% if posts.size == 1 %}Entry{% else %}Entries{% endif %}
+    </p>
+    <h1 class="font-display text-[clamp(1.875rem,3.5vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+      Tagged &ldquo;{{ tag }}&rdquo;
+    </h1>
+  </header>
+
+  {% include "postlist.liquid" %}
+
+  <div>
+    <a href="/articles/" class="font-mono text-xs text-ink-muted hover:text-accent no-underline transition-colors">
+      &lt;- Back to all articles
+    </a>
+  </div>
 </div>
-
-{% assign posts = collections[ tag ] %}
-{% include "postlist.liquid" %}
-

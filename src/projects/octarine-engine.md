@@ -7,6 +7,9 @@ splash: /images/projects/octarine-engine-splash.png
 activeDevelopment: true
 date: 2025-09-02
 type: personal-project
+category: engines-games
+featured: true
+featuredOrder: 1
 hidden: false
 noindex: true
 tech:

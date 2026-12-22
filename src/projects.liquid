@@ -1,8 +1,69 @@
-<div class="prose mb-6">
-    <h2>Projects</h2>
-</div>
+---
+title: Projects
+description: Game engines, shipped mobile titles, developer tooling, and web experiments by Matt.
+layout: layouts/default.liquid
+---
 
-{% assign projects = collections.projects | reverse %}
-<div class="flex flex-col space-y-10">
+{% assign allProjects = collections.projects | reverse %}
+{% assign engineProjects = allProjects | byCategory: "engines-games" %}
+{% assign toolingProjects = allProjects | byCategory: "tooling" %}
+{% assign experimentProjects = allProjects | byCategory: "experiments" %}
+
+<div class="flex flex-col gap-12">
+  <header class="border-b border-line pb-8">
+    <p class="font-mono text-xs uppercase tracking-[0.14em] text-accent mb-3">
+      Archive // {{ allProjects.size }} Shipped &amp; Active Builds
+    </p>
+    <h1 class="font-display text-[clamp(1.875rem,3.5vw,2.5rem)] font-bold leading-[1.15] tracking-[-0.025em] text-ink">
+      Projects
+    </h1>
+    <p class="mt-3 text-base text-ink-2 max-w-2xl leading-relaxed">
+      Custom game engines, commercial Unity work, TiddlyWiki plugins, audio asset pipelines, and small web experiments.
+    </p>
+
+    <nav aria-label="Project categories" class="mt-6 flex flex-wrap gap-2">
+      <a href="#engines-games" class="ui-chip no-underline hover:border-accent-border hover:text-ink transition-colors">
+        Engines &amp; Games ({{ engineProjects.size }})
+      </a>
+      <a href="#tooling" class="ui-chip no-underline hover:border-accent-border hover:text-ink transition-colors">
+        Developer &amp; PKM Tooling ({{ toolingProjects.size }})
+      </a>
+      <a href="#experiments" class="ui-chip no-underline hover:border-accent-border hover:text-ink transition-colors">
+        Web &amp; Experiments ({{ experimentProjects.size }})
+      </a>
+    </nav>
+  </header>
+
+  <section id="engines-games" aria-labelledby="cat-engines" class="flex flex-col gap-5 scroll-mt-20">
+    <div class="flex items-baseline justify-between border-b border-line pb-2.5">
+      <h2 id="cat-engines" class="font-display text-xl font-semibold text-ink">
+        <span class="font-mono text-xs text-accent mr-2">01 //</span>Engines &amp; Games
+      </h2>
+      <span class="font-mono text-xs text-ink-muted tabular-nums">{{ engineProjects.size }} ITEMS</span>
+    </div>
+    {% assign projects = engineProjects %}
     {% include "projectlist.liquid" %}
+  </section>
+
+  <section id="tooling" aria-labelledby="cat-tooling" class="flex flex-col gap-5 scroll-mt-20">
+    <div class="flex items-baseline justify-between border-b border-line pb-2.5">
+      <h2 id="cat-tooling" class="font-display text-xl font-semibold text-ink">
+        <span class="font-mono text-xs text-accent mr-2">02 //</span>Developer &amp; PKM Tooling
+      </h2>
+      <span class="font-mono text-xs text-ink-muted tabular-nums">{{ toolingProjects.size }} ITEMS</span>
+    </div>
+    {% assign projects = toolingProjects %}
+    {% include "projectlist.liquid" %}
+  </section>
+
+  <section id="experiments" aria-labelledby="cat-experiments" class="flex flex-col gap-5 scroll-mt-20">
+    <div class="flex items-baseline justify-between border-b border-line pb-2.5">
+      <h2 id="cat-experiments" class="font-display text-xl font-semibold text-ink">
+        <span class="font-mono text-xs text-accent mr-2">03 //</span>Web &amp; Experiments
+      </h2>
+      <span class="font-mono text-xs text-ink-muted tabular-nums">{{ experimentProjects.size }} ITEMS</span>
+    </div>
+    {% assign projects = experimentProjects %}
+    {% include "projectlist.liquid" %}
+  </section>
 </div>

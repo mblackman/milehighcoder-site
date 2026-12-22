@@ -1,60 +1,177 @@
-<div class="navbar bg-base-100">
-  <div class="navbar-start">
-    <div class="lg:hidden">
-      <label for="mobile-drawer-toggle" class="btn btn-square btn-ghost bg-base-200/50 border border-base-content/10 shadow-sm" aria-label="Open navigation menu">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor">
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 6h16M4 12h8m-8 6h16" />
+{% assign currentUrl = page.url | default: "/" %}
+{% assign isProjects = false %}
+{% assign isArticles = false %}
+{% assign isAbout = false %}
+{% assign isDreams = false %}
+{% if currentUrl contains "/projects" %}{% assign isProjects = true %}{% endif %}
+{% if currentUrl contains "/articles" or currentUrl contains "/tags" %}{% assign isArticles = true %}{% endif %}
+{% if currentUrl contains "/about" %}{% assign isAbout = true %}{% endif %}
+{% if currentUrl contains "/dreams" %}{% assign isDreams = true %}{% endif %}
+
+<header class="sticky top-0 z-40 w-full border-b border-line bg-canvas/85 backdrop-blur-md">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <button
+        id="drawer-open"
+        type="button"
+        class="md:hidden ui-btn ui-btn-ghost p-0 w-9 h-9"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="6" x2="20" y2="6" />
+          <line x1="4" y1="12" x2="14" y2="12" />
+          <line x1="4" y1="18" x2="20" y2="18" />
         </svg>
-      </label>
-      <input type="checkbox" id="mobile-drawer-toggle" class="peer hidden" />
+      </button>
 
-      <!-- Full-screen Backdrop -->
-      <label for="mobile-drawer-toggle" class="fixed inset-0 bg-base-300/70 backdrop-blur-sm z-[100] hidden peer-checked:block transition-all cursor-pointer hover:bg-base-300/60"></label>
+      <a
+        href="/"
+        class="inline-flex items-center gap-2.5 text-ink no-underline group py-1"
+        {% if currentUrl == "/" %}aria-current="page"{% endif %}
+      >
+        <svg class="w-6 h-4 text-accent fill-current shrink-0" viewBox="0 10 50 30" aria-hidden="true">
+          <path d="M29.503 11.683c.79 0 1.1.642 1.1.642l18.495 23.448s.73.924.317 1.657c-.414.734-1.366.648-1.366.648l-5.847.118s.173-1.606.28-1.683c.105-.078 1.18.055 1.259 0 .08-.056.235-.908.166-1.015-.068-.107-1.16.072-1.26 0-.098-.073.334-1.996.334-1.996s1.187.052 1.268 0c.08-.052.223-.934.167-1.015-.057-.08-1.269 0-1.269 0s.463-2.252.385-2.317c-.079-.066-.942-.052-1.025 0-.083.052-.3 2.207-.385 2.317-.083.11-1.986.062-2.05 0-.063-.062.471-2.238.385-2.317-.086-.08-.93-.062-1.025 0-.096.061-.298 2.236-.384 2.317-.087.081-1.186-.045-1.26 0-.073.045-.223.954-.167 1.015.057.06 1.17-.085 1.26 0 .09.085-.236 1.906-.333 1.996-.097.09-1.217-.088-1.268 0-.052.088-.202.942-.167 1.015.035.072 1.199-.113 1.269 0 .07.112-.3 1.804-.3 1.804l-36.228-.15s-.67.099-1.193-.77c-.523-.868.13-1.539.13-1.539l10.003-11.269s.28-.438 1.04-.476a1.25 1.25 0 0 1 1.105.514L15.257 27 28.51 12.284s.423-.601.993-.601Zm-1.379 4.744L16.8 28.733l6.3 6.762 10.02-.053s-3.287-5.347-2.543-6.468c.744-1.122 3.328.224 3.328.224l-5.781-12.771ZM11.686 27.185 4.47 35.619l11.184-.18-3.968-8.254Zm28.22 6.317c.17-.105 1.967-.085 2.05 0 .083.085-.201 1.906-.333 1.996-.132.09-1.967.12-2.05 0-.083-.12.162-1.891.333-1.996Zm-.5 3.01c.18-.125 1.949-.102 2.05 0 .102.104-.283 1.706-.283 1.706l-2.06.063s.114-1.643.293-1.768Z" />
+        </svg>
+        <span class="font-mono text-sm font-semibold tracking-tight group-hover:text-accent transition-colors">
+          {{ site.shortTitle }}
+        </span>
+      </a>
+    </div>
 
-      <!-- Glassmorphic Side Drawer -->
-      <div class="fixed top-0 left-0 h-full w-4/5 max-w-sm bg-base-100/90 backdrop-blur-2xl border-r border-base-content/10 shadow-2xl z-[101] transform -translate-x-full peer-checked:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col pt-2">
-        <div class="p-2 px-4 flex justify-between items-center z-10 border-b border-base-content/10 pb-4 mb-2">
-          <span class="text-xl font-bold ml-2">{{ site.shortTitle }}</span>
-          <label for="mobile-drawer-toggle" class="btn btn-ghost btn-circle" aria-label="Close menu">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </label>
-        </div>
-        
-        <ul class="menu menu-lg p-4 gap-2 w-full flex-grow text-left">
-          <li><a href="/articles" class="active:bg-base-200 rounded-xl px-4 py-3 text-xl font-medium">Articles</a></li>
-          <li><a href="/projects" class="active:bg-base-200 rounded-xl px-4 py-3 text-xl font-medium">Projects</a></li>
-          <li>
-            <a href="/dreams" class="nav-dreams active:bg-base-200 rounded-xl px-4 py-3">
-              <span class="nav-dreams__text text-2xl font-bold">Dreams</span>
-              <span class="nav-dreams__spark nav-dreams__spark--1"></span><span class="nav-dreams__spark nav-dreams__spark--2"></span><span class="nav-dreams__spark nav-dreams__spark--3"></span><span class="nav-dreams__spark nav-dreams__spark--4"></span><span class="nav-dreams__spark nav-dreams__spark--5"></span><span class="nav-dreams__spark nav-dreams__spark--6"></span><span class="nav-dreams__spark nav-dreams__spark--7"></span>
-            </a>
-          </li>
-          <li><a href="/about" class="active:bg-base-200 rounded-xl px-4 py-3 text-xl font-medium">About</a></li>
-        </ul>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+        <a href="/projects/" class="nav-link" {% if isProjects %}aria-current="page"{% endif %}>Projects</a>
+        <a href="/articles/" class="nav-link" {% if isArticles %}aria-current="page"{% endif %}>Articles</a>
+        <a href="/about/" class="nav-link" {% if isAbout %}aria-current="page"{% endif %}>About</a>
+        <a href="/dreams/" class="nav-link" {% if isDreams %}aria-current="page"{% endif %}>
+          <span>Dreams</span>
+          <span class="nav-dreams-dot" aria-hidden="true"></span>
+        </a>
+      </nav>
+
+      <div class="flex items-center">
+        {% include "dark-toggler.liquid" %}
       </div>
     </div>
-    <a class="btn btn-ghost text-xl" href="/">{{ site.shortTitle }}</a>
   </div>
-  <div class="navbar-center hidden lg:flex">
-    <ul class="menu menu-horizontal px-1">
-      <li><a href="/articles">Articles</a></li>
-      <li><a href="/projects">Projects</a></li>
-      <li><a href="/dreams" class="nav-dreams"><span class="nav-dreams__text">Dreams</span><span class="nav-dreams__spark nav-dreams__spark--1"></span><span class="nav-dreams__spark nav-dreams__spark--2"></span><span class="nav-dreams__spark nav-dreams__spark--3"></span><span class="nav-dreams__spark nav-dreams__spark--4"></span><span class="nav-dreams__spark nav-dreams__spark--5"></span><span class="nav-dreams__spark nav-dreams__spark--6"></span><span class="nav-dreams__spark nav-dreams__spark--7"></span></a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
+</header>
+
+<dialog id="mobile-nav" class="Drawer" aria-label="Site navigation">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile navigation">
+      <div class="flex items-center justify-between px-5 h-14 border-b border-line">
+        <span class="font-mono text-sm font-semibold text-ink">{{ site.shortTitle }}</span>
+        <button
+          id="drawer-close"
+          type="button"
+          class="ui-btn ui-btn-ghost p-0 w-9 h-9"
+          aria-label="Close navigation menu"
+          autofocus
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="flex flex-col p-4 gap-1 list-none m-0">
+        <li>
+          <a href="/" class="flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-ink-2 hover:text-ink hover:bg-elevated no-underline {% if currentUrl == '/' %}text-ink bg-elevated border-l-2 border-accent{% endif %}" {% if currentUrl == "/" %}aria-current="page"{% endif %}>
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="/projects/" class="flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-ink-2 hover:text-ink hover:bg-elevated no-underline {% if isProjects %}text-ink bg-elevated border-l-2 border-accent{% endif %}" {% if isProjects %}aria-current="page"{% endif %}>
+            Projects
+          </a>
+        </li>
+        <li>
+          <a href="/articles/" class="flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-ink-2 hover:text-ink hover:bg-elevated no-underline {% if isArticles %}text-ink bg-elevated border-l-2 border-accent{% endif %}" {% if isArticles %}aria-current="page"{% endif %}>
+            Articles
+          </a>
+        </li>
+        <li>
+          <a href="/about/" class="flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-ink-2 hover:text-ink hover:bg-elevated no-underline {% if isAbout %}text-ink bg-elevated border-l-2 border-accent{% endif %}" {% if isAbout %}aria-current="page"{% endif %}>
+            About
+          </a>
+        </li>
+        <li>
+          <a href="/dreams/" class="flex items-center justify-between px-3 py-2.5 rounded-md text-base font-medium text-ink-2 hover:text-ink hover:bg-elevated no-underline {% if isDreams %}text-ink bg-elevated border-l-2 border-accent{% endif %}" {% if isDreams %}aria-current="page"{% endif %}>
+            <span>Dreams</span>
+            <span class="nav-dreams-dot" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="px-5 py-4 border-t border-line font-mono text-xs text-ink-muted">
+        DENVER, CO // 5,280 FT
+      </div>
+    </nav>
   </div>
-  <div class="navbar-end">
-    {% include "dark-toggler.liquid" %}
-  </div>
-</div>
+</dialog>
+
+<script>
+  (function () {
+    const drawer = document.getElementById("mobile-nav");
+    const openBtn = document.getElementById("drawer-open");
+    const closeBtn = document.getElementById("drawer-close");
+    if (!drawer || !openBtn || !closeBtn) return;
+
+    const scroller = drawer.querySelector(".Drawer-scroller");
+    const sheet = drawer.querySelector(".Drawer-sheet");
+
+    async function openDrawer() {
+      drawer.showModal();
+      if (!CSS.supports("scroll-initial-target", "nearest")) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: "instant" });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }
+      scroller.scrollTo({ left: 0, behavior: "auto" });
+    }
+
+    function closeDrawer() {
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: "auto" });
+    }
+
+    if (!CSS.supports("animation-timeline: scroll()")) {
+      scroller.addEventListener("scroll", function () {
+        if (!sheet.offsetWidth) return;
+        const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / sheet.offsetWidth));
+        drawer.style.setProperty("--drawer-backdrop", String(ratio));
+      }, { passive: true });
+    }
+
+    const visibleThreshold = 1 / Math.max(window.innerWidth, 320);
+    const observer = new IntersectionObserver(
+      function (entries) {
+        const entry = entries.at(-1);
+        if (!entry) return;
+        if (entry.intersectionRatio < visibleThreshold && drawer.open) {
+          drawer.close();
+          openBtn.setAttribute("aria-expanded", "false");
+        } else if (entry.intersectionRatio === 1) {
+          openBtn.setAttribute("aria-expanded", "true");
+        }
+      },
+      { root: drawer, threshold: [visibleThreshold, 1] }
+    );
+    observer.observe(sheet);
+
+    openBtn.addEventListener("click", openDrawer);
+    closeBtn.addEventListener("click", closeDrawer);
+
+    drawer.addEventListener("click", function (event) {
+      if (!sheet.contains(event.target)) closeDrawer();
+    });
+
+    drawer.addEventListener("cancel", function (event) {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
+  })();
+</script>
