@@ -1,6 +1,6 @@
 ---
 title: Octarine Engine
-description: A tiny 2D game engine powered by an archetype ECS
+description: A data-oriented C++20 2D game engine powered by an archetype ECS, SDL3 GPU rendering, and Lua scripting.
 subdir: Project
 repo: https://github.com/Octarine-Club/octarine-engine
 splash: /images/projects/octarine-engine-splash.png
@@ -10,34 +10,26 @@ type: personal-project
 category: engines-games
 featured: true
 featuredOrder: 1
+role: "Engine Architect"
+status: "Active Development"
 hidden: false
 noindex: true
 tech:
-  - C++
+  - C++20
   - CMake
   - SDL3
   - Lua
+  - ImGui
 ---
-This is a bite-sized 2D game engine that I developed from the ground up to enhance my understanding of how game engines work. The engine adopts a modern approach, incorporating contemporary industry concepts, such as a data-oriented, archetype-based Entity-Component-System (ECS) for highly efficient entity management. This project marks the beginning of my journey into game engine development, to eventually create a more sophisticated engine for a future game project.
 
-Using this game engine, I created a small prototype to test various systems such as health tracking, sprite rendering, keyboard controls, and more. Please note that this iteration of the game engine is not designed for building full games but serves as a demonstration of a high-performance ECS and the integration of C++ with a scripting language like Lua.
+Octarine Engine is a custom, data-oriented 2D game engine written in modern C++20 to power full game projects with predictable frame times, low runtime bloat, and fast iteration loops.
 
-## Features
+Built around a chunked, archetype-based Entity-Component-System (ECS), the engine keeps bulk simulation cache-friendly in native C++ while exposing ergonomic gameplay scripting in Lua and real-time inspection through Dear ImGui developer tooling.
 
-*   Integrates several powerful third-party libraries:
-    
-    *   **SDL3:** A cross-platform development layer providing low-level access to audio, keyboard, mouse, joystick, and graphics hardware.
-        
-    *   **GLM:** A math library primarily used for vector and matrix operations, essential for 2D transformations.
-        
-    *   **ImGui:** A highly portable immediate-mode GUI library, ideal for building editor and debug tools.
-        
-    *   **sol:** A powerful and easy-to-use C++ library binding for Lua, enabling flexible scripting capabilities.
-        
-    *   **spdlog:** A lightweight and fast logging library for C++.
-        
-*   A high-performance, archetype-based **Entity-Component-System (ECS)**. This modern architecture groups entities with the same component layout into memory-contiguous chunks, allowing for extremely fast iteration and processing of game systems.
-    
-*   A flexible **event bus system** that enables decoupled communication between different parts of the engine, allowing systems to react to events without being directly coupled.
-    
-*   Deep integration between **C++ and Lua**, demonstrating how a high-performance C++ backend can be scripted with a lightweight language. This allows for defining entities, components, and game logic directly in Lua files for rapid development and iteration.
+## Architecture Highlights
+
+- **Archetype-Based ECS:** Groups entities sharing the same component signature into memory-contiguous SoA chunks for fast linear iteration and deferred structural mutations via command buffers.
+- **SDL3 Platform & GPU Layer:** Uses SDL3 for cross-platform windowing, input, audio, and modern GPU rendering pipelines with custom shader support.
+- **C++ / Lua Interop (`sol2`):** Keeps hot simulation loops in C++ while allowing gameplay systems, UI bindings, and scenario tests to iterate rapidly in Lua.
+- **Built-In Developer Tooling (`ImGui` + `spdlog`):** Ships with in-engine debug overlays, entity/component inspectors, telemetry watches, and structured logging for deterministic headless verification.
+- **Math & Core (`GLM` + `CMake`):** Clean static-library layering separating core ECS, assets, renderer, simulation systems, and Lua bindings.

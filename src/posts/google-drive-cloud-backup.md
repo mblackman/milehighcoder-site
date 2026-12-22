@@ -30,7 +30,7 @@ Have you ever worried about losing your valuable Google Drive data?  This guide 
 
 ### Set up your Google Cloud Project
 
-- **Create a Project**: If you don't have one already, head over to the [Google Cloud Console](https://www.google.com/url?sa=E&source=gmail&q=https://console.cloud.google.com/) and create a new project.
+- **Create a Project**: If you don't have one already, head over to the [Google Cloud Console](https://console.cloud.google.com/) and create a new project.
 - **Enable APIs**:  We'll need to enable a few APIs for this project.  In your Cloud Console, search for and enable the following APIs:
   - Cloud Run API
   - Cloud Scheduler API

@@ -65,11 +65,42 @@ content:
       - name: repo
         label: Repository URL
         type: string
+      - name: demo
+        label: Live Demo URL
+        type: string
       - name: splash
         label: Splash Image
         type: image
         options:
           path: projects
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - value: engines-games
+              label: Engines & Games
+            - value: tooling
+              label: Developer & PKM Tooling
+            - value: experiments
+              label: Web & Experiments
+      - name: featured
+        label: Featured on Homepage
+        type: boolean
+        default: false
+      - name: featuredOrder
+        label: Featured Order
+        type: number
+      - name: role
+        label: Role
+        type: string
+      - name: status
+        label: Status Label
+        type: string
+      - name: summaryMetrics
+        label: Summary Metrics
+        type: string
+        list: true
       - name: activeDevelopment
         label: Active Development
         type: boolean

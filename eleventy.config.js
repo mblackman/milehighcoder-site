@@ -155,11 +155,6 @@ export default function (eleventyConfig) {
     }
   );
 
-  // Kept temporarily until Milestone 3 updates src/about.liquid
-  eleventyConfig.addShortcode("wavy", function (text) {
-    return text;
-  });
-
   eleventyConfig.addPlugin(githubContent);
 
   return {

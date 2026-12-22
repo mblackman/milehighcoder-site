@@ -2,84 +2,127 @@
 layout: layouts/default.liquid
 ---
 
-{% block head %}
-  {{ parent }} 
-  <link href="https://unpkg.com/prismjs@1.20.0/themes/prism-okaidia.css" rel="stylesheet" />
-{% endblock %}
-
-<article class="prose max-w-none w-full">
-  <header>
-    {% if banner %}
-      <img src="{{ banner }}" alt="{{ bannerAlt }}" class="w-full h-64 object-cover object-center">
-    {% endif %}
-    <h1 class="text-4xl font-bold text-primary text-left">{{ title }}</h1> 
-    <div  class="text-sm text-info pl-2">
-      <time datetime="{{ post.date }}">
-        {{ page.date | date : "%a, %b %d, %Y" }}
+<article class="flex flex-col gap-8">
+  <header class="flex flex-col gap-4 border-b border-line pb-8">
+    <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+      <a href="/articles/" class="text-ink-muted hover:text-accent no-underline transition-colors">
+        &lt;- Articles
+      </a>
+      <time datetime="{{ page.date | isoDate }}" class="text-ink-muted tabular-nums">
+        {{ page.date | utcDate: "long" }}
       </time>
     </div>
+
+    <h1 class="font-display text-[clamp(1.875rem,4vw,2.625rem)] font-bold leading-[1.14] tracking-[-0.025em] text-ink">
+      {{ title }}
+    </h1>
+
+    {% if description %}
+    <p class="text-base sm:text-lg text-ink-2 leading-relaxed max-w-2xl">
+      {{ description }}
+    </p>
+    {% endif %}
+
+    {% if tags and tags.size > 0 %}
+    <div class="flex flex-wrap gap-1.5 pt-1">
+      {% for tag in tags %}
+        {% unless tag == "post" or tag == "posts" %}
+          <a href="/tags/{{ tag | slugify }}/" class="ui-chip no-underline hover:border-accent-border hover:text-ink transition-colors">
+            #{{ tag }}
+          </a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+    {% endif %}
   </header>
 
-  {{ content }}
+  {% if banner %}
+  <figure class="m-0 overflow-hidden rounded-lg border border-line bg-inset">
+    <img
+      src="{{ banner }}"
+      alt="{{ bannerAlt | default: title }}"
+      class="w-full max-h-96 object-cover object-center block"
+    />
+  </figure>
+  {% endif %}
+
+  <div class="prose max-w-[68ch]">
+    {{ content }}
+  </div>
 </article>
 
-{% assign similar = collections.posts | similarPosts: page.inputPath, tags %} {%
-if similar.length > 0 %}
-<section>
-  <div class="divider">You might also enjoy</div>
-  <ul class="p-6">
-    {% for post in similar limit: 2 %}
-    <li class="pr-4 pl-4">
-      <a href="{{ post.url }}">
-        <h3 class="mb-2 block text-xl font-semibold leading-snug tracking-normal antialiased underline">{{ post.data.title }}</h3>
-        <p class="pl-2 block text-base font-light leading-relaxed text-inherit antialiased">
-          {{ post.data.description }}
+{% assign similar = collections.posts | similarPosts: page.inputPath, tags %}
+{% if similar.size > 0 %}
+<section aria-labelledby="similar-heading" class="mt-14 pt-8 border-t border-line flex flex-col gap-5">
+  <h2 id="similar-heading" class="font-display text-lg font-semibold text-ink">
+    <span class="font-mono text-xs text-accent mr-2">//</span>More Reading
+  </h2>
+  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none p-0 m-0">
+    {% for item in similar limit: 2 %}
+    <li>
+      <a href="{{ item.url }}" class="ui-card p-5 flex flex-col gap-2 no-underline h-full group">
+        <time datetime="{{ item.date | isoDate }}" class="font-mono text-xs text-ink-muted tabular-nums">
+          {{ item.date | isoDate }}
+        </time>
+        <h3 class="font-sans text-base font-semibold text-ink group-hover:text-accent transition-colors">
+          {{ item.data.title }}
+        </h3>
+        {% if item.data.description %}
+        <p class="text-sm text-ink-2 leading-relaxed">
+          {{ item.data.description }}
         </p>
+        {% endif %}
       </a>
     </li>
     {% endfor %}
   </ul>
 </section>
-{% endif %} 
+{% endif %}
 
-<div class="divider">Comments</div>
-<div id="utterances-block"></div>
+<section aria-labelledby="comments-heading" class="mt-14 pt-8 border-t border-line flex flex-col gap-4">
+  <h2 id="comments-heading" class="font-display text-lg font-semibold text-ink">
+    <span class="font-mono text-xs text-accent mr-2">//</span>Comments
+  </h2>
+  <div id="utterances-block"></div>
+</section>
 
 <script>
-function updateUtterancesTheme(isDark) {
-    const utterances = document.querySelector('.utterances-frame');
-    if (utterances) {
-        const theme = isDark
-          ? '{{site.utterances.darkTheme}}'
-          : '{{site.utterances.lightTheme}}';
-        utterances.contentWindow.postMessage({
-          type: 'set-theme',
-          theme: theme
-          }, 'https://utteranc.es'
-        );
+  (function () {
+    function isCurrentlyDark() {
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta && meta.content === "dark") return true;
+      if (meta && meta.content === "light") return false;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
     }
-};
 
-document.addEventListener('DOMContentLoaded', function() {
-  const theme = localStorage.theme === '{{ site.darkTheme }}'
-		? '{{site.utterances.darkTheme}}'
-		: '{{site.utterances.lightTheme}}';
-	const utterancesScript = document.createElement('script');
-	utterancesScript.src = 'https://utteranc.es/client.js';
-	utterancesScript.setAttribute('repo', '{{site.utterances.repo}}');
-	utterancesScript.setAttribute('issue-term', '{{site.utterances.issueTerm}}');
-	{% if site.utterances.label %}
-        utterancesScript.setAttribute('label', '{{site.utterances.label}}');
-	{% endif %}
-	utterancesScript.async = true;
-  utterancesScript.crossOrigin = 'anonymous';
-  utterancesScript.setAttribute('theme', theme); 
+    function updateUtterancesTheme(isDark) {
+      const frame = document.querySelector(".utterances-frame");
+      if (!frame || !frame.contentWindow) return;
+      const theme = isDark ? "{{ site.utterances.darkTheme }}" : "{{ site.utterances.lightTheme }}";
+      frame.contentWindow.postMessage({ type: "set-theme", theme }, "https://utteranc.es");
+    }
 
-	const utterancesContainer = document.getElementById('utterances-block');
-  utterancesContainer.appendChild(utterancesScript);
+    document.addEventListener("DOMContentLoaded", function () {
+      const theme = isCurrentlyDark()
+        ? "{{ site.utterances.darkTheme }}"
+        : "{{ site.utterances.lightTheme }}";
+      const script = document.createElement("script");
+      script.src = "https://utteranc.es/client.js";
+      script.setAttribute("repo", "{{ site.utterances.repo }}");
+      script.setAttribute("issue-term", "{{ site.utterances.issueTerm }}");
+      {% if site.utterances.label %}
+      script.setAttribute("label", "{{ site.utterances.label }}");
+      {% endif %}
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("theme", theme);
 
-	document.addEventListener('themeChanged', function(event) {
-		updateUtterancesTheme(event.detail.isDark);
-	});
-});
+      const container = document.getElementById("utterances-block");
+      if (container) container.appendChild(script);
+
+      document.addEventListener("themeChanged", function (event) {
+        updateUtterancesTheme(Boolean(event.detail && event.detail.isDark));
+      });
+    });
+  })();
 </script>

@@ -2,21 +2,166 @@
 layout: layouts/default.liquid
 ---
 
-<div class="prose max-w-none w-full border-solid border-b border-base-content/20 pb-6 animate-fade-in-up">
-  	<h1>{{ title }}</h1>
-	<div class="flex text-sm font-light dark:font-extralight">
-		<div class="flex">
-        	{{ date | date : "%b %Y" }} - {% if activeDevelopment %}Present{% else %}{{ endDate | date : "%b %Y" }}{% endif %}
-		</div>
-	</div>
-	{% if repo %}
-	<div class="mt-2">
-		<a href="{{ repo }}">
-			{{ repo }}
-		</a>
-	</div>
-	{% endif %}
-  	<div class="mt-6">
-  	{{ content }}
-	</div>
-</div>
+{% assign timelineStart = date | utcDate: "monthYear" %}
+{% if activeDevelopment %}
+  {% assign timelineEnd = "Present" %}
+{% elsif endDate %}
+  {% assign timelineEnd = endDate | utcDate: "monthYear" %}
+{% else %}
+  {% assign timelineEnd = "" %}
+{% endif %}
+
+{% if status %}
+  {% assign resolvedStatus = status %}
+{% elsif activeDevelopment %}
+  {% assign resolvedStatus = "Active Development" %}
+{% elsif type == "professional-project" %}
+  {% assign resolvedStatus = "Shipped (Commercial)" %}
+{% else %}
+  {% assign resolvedStatus = "Shipped" %}
+{% endif %}
+
+{% if role %}
+  {% assign resolvedRole = role %}
+{% elsif type == "professional-project" %}
+  {% assign resolvedRole = "Gameplay & Tools Engineer" %}
+{% else %}
+  {% assign resolvedRole = "Creator & Maintainer" %}
+{% endif %}
+
+<article class="flex flex-col gap-8">
+  <header class="flex flex-col gap-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+      <a href="/projects/" class="text-ink-muted hover:text-accent no-underline transition-colors">
+        &lt;- Projects
+      </a>
+      <div class="flex items-center gap-3">
+        {% if type == "professional-project" %}
+          <span class="text-accent">PROFESSIONAL</span>
+        {% elsif activeDevelopment %}
+          <span class="text-status-ok">ACTIVE</span>
+        {% else %}
+          <span class="text-ink-muted">PERSONAL</span>
+        {% endif %}
+        <span class="text-line-strong" aria-hidden="true">/</span>
+        <span class="text-ink-muted tabular-nums">
+          {{ timelineStart }}{% if timelineEnd != "" and timelineEnd != timelineStart %} - {{ timelineEnd }}{% endif %}
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <h1 class="font-display text-[clamp(1.875rem,4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-ink">
+        {{ title }}
+      </h1>
+      {% if description %}
+      <p class="mt-3 text-base sm:text-lg text-ink-2 leading-relaxed max-w-2xl">
+        {{ description }}
+      </p>
+      {% endif %}
+    </div>
+
+    {% if repo or demo %}
+    <div class="flex flex-wrap items-center gap-3">
+      {% if demo %}
+        <a href="{{ demo }}" target="_blank" rel="noopener noreferrer" class="ui-btn ui-btn-primary">
+          Live Demo -&gt;
+        </a>
+      {% endif %}
+      {% if repo %}
+        <a href="{{ repo }}" target="_blank" rel="noopener noreferrer" class="ui-btn">
+          View Source -&gt;
+        </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- 4-Column Hairline Spec Rail -->
+    <dl class="grid grid-cols-2 md:grid-cols-4 gap-4 py-4 border-y border-line m-0">
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Role</dt>
+        <dd class="mt-1 text-sm font-medium text-ink m-0">{{ resolvedRole }}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Timeline</dt>
+        <dd class="mt-1 font-mono text-xs text-ink tabular-nums m-0">
+          {{ timelineStart }}{% if timelineEnd != "" and timelineEnd != timelineStart %} - {{ timelineEnd }}{% endif %}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Status</dt>
+        <dd class="mt-1 text-sm font-medium text-ink m-0">{{ resolvedStatus }}</dd>
+      </div>
+      <div>
+        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Stack</dt>
+        <dd class="mt-1.5 flex flex-wrap gap-1 m-0">
+          {% for tag in tech %}
+            <span class="ui-chip">{{ tag }}</span>
+          {% endfor %}
+        </dd>
+      </div>
+    </dl>
+
+    {% if summaryMetrics and summaryMetrics.size > 0 %}
+    <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
+      {% for metric in summaryMetrics %}
+        <li class="font-mono text-xs px-2.5 py-1 rounded border border-accent-border bg-accent-soft text-ink">
+          {{ metric }}
+        </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  {% if splash %}
+  <figure class="m-0 overflow-hidden rounded-lg border border-line bg-inset">
+    <img
+      src="{{ splash }}"
+      alt="{{ title }} visual overview"
+      class="w-full max-h-[480px] object-cover block"
+    />
+  </figure>
+  {% endif %}
+
+  <div class="prose max-w-[68ch]">
+    {{ content }}
+  </div>
+
+  <!-- Previous / Next Project Traversal -->
+  {% assign orderedProjects = collections.projects | reverse %}
+  {% assign prevProject = nil %}
+  {% assign nextProject = nil %}
+  {% for item in orderedProjects %}
+    {% if item.url == page.url %}
+      {% unless forloop.first %}
+        {% assign prevIdx = forloop.index0 | minus: 1 %}
+        {% assign prevProject = orderedProjects[prevIdx] %}
+      {% endunless %}
+      {% unless forloop.last %}
+        {% assign nextIdx = forloop.index0 | plus: 1 %}
+        {% assign nextProject = orderedProjects[nextIdx] %}
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+
+  {% if prevProject or nextProject %}
+  <nav aria-label="Project navigation" class="mt-6 pt-6 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      {% if prevProject %}
+      <a href="{{ prevProject.url }}" class="ui-card p-4 flex flex-col gap-1 no-underline group">
+        <span class="font-mono text-[11px] text-ink-muted">&lt;- PREVIOUS</span>
+        <span class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">{{ prevProject.data.title }}</span>
+      </a>
+      {% endif %}
+    </div>
+    <div>
+      {% if nextProject %}
+      <a href="{{ nextProject.url }}" class="ui-card p-4 flex flex-col gap-1 sm:text-right no-underline group">
+        <span class="font-mono text-[11px] text-ink-muted">NEXT -&gt;</span>
+        <span class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">{{ nextProject.data.title }}</span>
+      </a>
+      {% endif %}
+    </div>
+  </nav>
+  {% endif %}
+</article>

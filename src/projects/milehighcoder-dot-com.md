@@ -2,23 +2,26 @@
 title: milehighcoder.com
 subdir: Project
 repo: https://github.com/mblackman/milehighcoder-site
-description: A statically generated website for my personal page on the web. You are looking at it right now!
+description: My personal portfolio and tinkering hub built with Eleventy, Liquid, Tailwind CSS v4, and Cloudflare Pages Functions.
 splash: /images/projects/mile-high-coder-splash.jpg
 activeDevelopment: true
 date: 2024-01-25
 endDate:
 type: personal-project
+category: experiments
 tech:
-    - Eleventy
-    - Javascript
-    - Liquid
-    - HTML/CSS/Tailwindcss
+  - Eleventy
+  - Liquid
+  - Tailwind CSS v4
+  - Cloudflare Pages
+  - D1
 ---
 
-A static HTML website built using the NodeJS package Eleventy. This is my personal website that represents myself as a software engineer and game developer, full of info about myself and my projects. This site is a continuous work in progress as I try and shape it into the best reflection of myself.
+`milehighcoder.com` is my personal portfolio, technical writing home, and low-bloat web playground. It pairs statically generated Eleventy pages with lightweight Cloudflare Pages Functions for interactive experiments like the `/dreams` constellation guestbook.
 
-## Features
+## Architecture & Highlights
 
-- **Automated CI/CD**: Changes on GitHub are automatically tracked and a cloud build is triggered that lints the projects, builds the static site, and uploads it to the static site host.
-- **Image Optimization**: Images are automatically processed during the build process so still images are optimized for the web.
-- **Tailwindcss and DaisyUI**: Utilizes these styling and utilities libraries to achieve this beautiful look.
+- **Static-First Eleventy + Liquid:** Pre-renders pages, Atom RSS feeds, and sitemaps with zero client-side framework overhead.
+- **Tailwind CSS v4 Design System:** Uses CSS-first `@theme inline` tokens, native `light-dark()` color schemes, self-hosted variable WOFF2 fonts, and a zero-FOUC system-reverting theme toggle.
+- **Cloudflare Pages Functions + D1 (`/dreams`):** Powers a moderated visitor constellation guestbook backed by Cloudflare D1, KV rate-limiting, and Turnstile bot protection.
+- **Automated Deployment:** Builds and deploys directly from GitHub on push to Cloudflare Pages.
